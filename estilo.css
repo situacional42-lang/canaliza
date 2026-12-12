@@ -1,0 +1,330 @@
+/* Canaliza · site novo. Base: modelo da skill site-de-produto (© 2026 Enzo Barbatto — Sparo, uso conforme LICENCA.md).
+   Visual do site atual da Canaliza: preto, brilho azul elétrico, coral, Montserrat, cartões escuros com borda coral. */
+
+@property --brilho { syntax: "<color>"; inherits: true; initial-value: #1F33FF; }
+
+:root {
+  --brilho: #1F33FF;          /* cor do brilho do topo: muda com a frente escolhida */
+  --preto: #000;
+  --fundo: #0C0B0E;
+  --cartao: #16151A;
+  --cartao-2: #1B1A20;
+  --azul: #011791;            /* azul do símbolo */
+  --azul-noite: #031A5A;
+  --eletrico: #1F33FF;
+  --coral: #FF7067;
+  --violeta: #605BE5;
+  --texto-suave: #A9A8B3;
+  --fio: rgba(255, 112, 103, .55);
+  --fonte: "Montserrat", system-ui, sans-serif;
+  --margem: clamp(20px, 6vw, 96px);
+  --mola: cubic-bezier(.34, 1.56, .64, 1);
+  --suave: cubic-bezier(.2, .8, .2, 1);
+  --proporcao: 1095 / 1400;   /* proporção do barco recortado */
+  --proporcao-n: .7821;
+  transition: --brilho .9s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--fonte); font-size: 17px; line-height: 1.55; color: #fff; background: var(--preto); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+main { overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- peças comuns ---------- */
+
+.sobretitulo { font: 700 13px/1.2 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--coral); margin-bottom: 16px; }
+.titulo { font: 800 clamp(34px, 4.4vw, 68px)/1.04 var(--fonte); letter-spacing: -.02em; text-wrap: balance; }
+.titulo em { font-style: normal; color: var(--coral); }
+.lead { margin-top: 20px; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.6; color: var(--texto-suave); max-width: 46ch; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 26px; border-radius: 999px; font: 600 15px/1 var(--fonte); text-decoration: none; white-space: nowrap; transition: transform .25s var(--mola), background-color .2s, color .2s, box-shadow .2s; }
+.botao:hover { transform: translateY(-2px) scale(1.03); }
+.botao:active { transform: scale(.97); }
+.botao-coral { background: var(--coral); color: #1B1A20; }
+.botao-coral:hover { box-shadow: 0 10px 30px rgba(255, 112, 103, .35); }
+.botao-fio { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85); }
+.botao-fio:hover { background: #fff; color: var(--preto); }
+
+/* cartão escuro com borda coral fina, como no site atual */
+.moldura { background: linear-gradient(160deg, var(--cartao-2), var(--fundo)); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--fio); }
+
+/* ---------- revelações (só com JavaScript; sem ele, tudo já aparece) ---------- */
+
+.js [data-revela] { opacity: 0; transition: opacity .9s var(--suave), transform .9s var(--suave); }
+.js [data-revela="subir"] { transform: translateY(36px); }
+.js [data-revela].visto { opacity: 1; transform: none; }
+
+.js [data-letras] .l { display: inline-block; opacity: 0; transform: translateY(.5em); transition: opacity .5s ease-out, transform .7s var(--suave); transition-delay: calc(var(--i) * 18ms); }
+.js [data-letras] .p { display: inline-block; white-space: nowrap; }
+.js [data-letras].visto .l { opacity: 1; transform: none; }
+
+/* ---------- menu ---------- */
+
+.menu { position: fixed; top: 14px; left: var(--margem); right: var(--margem); z-index: 60; display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 24px; border-radius: 999px; transition: background-color .35s, box-shadow .35s; }
+.menu.rolou { background: rgba(12, 11, 14, .78); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 10px 30px rgba(0, 0, 0, .4); }
+.marca img { height: 26px; width: auto; }
+.menu-links { display: flex; gap: 28px; margin-left: auto; }
+.menu-links a { font: 500 15px/1 var(--fonte); text-decoration: none; opacity: .85; padding: 8px 2px; }
+.menu-links a:hover { opacity: 1; color: var(--coral); }
+.menu .botao { min-height: 42px; padding: 0 22px; }
+
+/* ---------- CENA 1: topo ---------- */
+
+.topo {
+  --mx: 0; --my: 0;
+  --barco-h: min(74vh, 58vw);
+  position: relative; z-index: 3;            /* acima das seções seguintes: o barco passa por cima delas */
+  height: 100vh; height: 100svh; min-height: 660px;
+  background: var(--preto);
+}
+.topo-fundo { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, transparent 55%, var(--preto)); }
+.topo-brilho { position: absolute; inset: -20% -10% 10% -10%; background:
+  radial-gradient(48% 55% at 72% 22%, color-mix(in srgb, var(--brilho) 85%, transparent), transparent 70%),
+  radial-gradient(40% 50% at 18% 8%, color-mix(in srgb, var(--brilho) 45%, transparent), transparent 70%),
+  linear-gradient(180deg, color-mix(in srgb, var(--brilho) 22%, var(--azul-noite)), var(--preto) 85%); }
+/* a palavra gigante: a logo branca, com a sombra no invólucro (a máscara apagaria uma sombra posta no mesmo elemento) */
+.palavra { position: absolute; left: 50%; top: 17vh; width: min(88vw, 1500px); aspect-ratio: 2387 / 401; transform: translateX(-50%); filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .45)); }
+.palavra-letras { position: absolute; inset: 0; background: linear-gradient(180deg, #fff 40%, #D9DDF7);
+  -webkit-mask: url(img/logo-branca.png) center / 100% 100% no-repeat; mask: url(img/logo-branca.png) center / 100% 100% no-repeat; }
+.js .palavra { transform: translate(-50%, 16%); opacity: 0; transition: transform 1s var(--suave) .2s, opacity .6s ease .2s; }
+.pronto .palavra { transform: translateX(-50%); opacity: 1; }
+
+/* lemes em profundidade (paralaxe com o mouse): o de perto anda mais e fica desfocado; todos giram devagar */
+.flut { position: absolute; transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)); transition: opacity .8s ease .6s; }
+.flut img { width: 100%; animation: gira 22s linear infinite; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .45)); }
+.f1 { right: 29%; bottom: -3%; width: clamp(110px, 11vw, 200px); filter: blur(5px); }
+.f2 { right: 8%; top: 56%; width: clamp(56px, 5.2vw, 96px); filter: blur(.5px); }
+.f3 { left: 21%; top: 46%; width: clamp(30px, 2.8vw, 52px); filter: blur(1.5px) brightness(.75); }
+.f2 img { animation-duration: 30s; animation-direction: reverse; }
+.f3 img { animation-duration: 40s; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.js .flut { opacity: 0; }
+.pronto .flut { opacity: 1; }
+
+/* a vaga e o barco que viaja (app.js move o .viajante) */
+.vaga { position: absolute; z-index: 4; height: var(--barco-h); width: calc(var(--barco-h) * var(--proporcao-n)); left: calc(50% - var(--barco-h) * var(--proporcao-n) / 2); bottom: 3vh; pointer-events: none; }
+.js .vaga { opacity: 0; transform: translateX(-12vw) rotate(-6deg); filter: blur(10px); transition: opacity .7s ease .4s, transform 1.3s var(--suave) .4s, filter .8s ease .4s; }
+.pronto .vaga { opacity: 1; transform: none; filter: none; }
+.viajante { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .55)) drop-shadow(0 0 40px color-mix(in srgb, var(--brilho) 30%, transparent)); }
+.barco { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.viajante .barco { animation: balanco 5s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes balanco { 0%, 100% { transform: rotate(-1.2deg) translateY(0); } 50% { transform: rotate(1.2deg) translateY(-6px); } }
+
+/* ondas: 3 camadas em vetor, cada uma anda numa velocidade (a de perto anda mais rápido) */
+.onda { position: absolute; left: 0; right: 0; bottom: 0; background-repeat: repeat-x; animation: mar linear infinite; pointer-events: none; }
+.onda-1 { height: 100%; background-image: url(img/onda-fundo.svg); background-size: 640px 100%; --tile: 640px; animation-duration: 16s; opacity: .75; }
+.onda-2 { height: 72%; background-image: url(img/onda-meio.svg); background-size: 520px 100%; --tile: -520px; animation-duration: 11s; }
+.onda-3 { height: 100%; background-image: url(img/onda-frente.svg); background-size: 430px 100%; --tile: 430px; animation-duration: 7s; }
+@keyframes mar { from { background-position-x: 0; } to { background-position-x: var(--tile); } }
+.topo .mar { position: absolute; left: 0; right: 0; bottom: 0; height: 22vh; }
+/* veleiros ao longe: menores, mais escuros e mais lentos quanto mais longe; o casco fica atrás da onda do meio */
+.veleiro { position: absolute; left: 0; bottom: 48%; height: 11vh; width: auto; max-width: none; pointer-events: none;
+  translate: -12vw 0; transform-origin: 50% 88%; filter: brightness(.72) saturate(.85) drop-shadow(0 4px 6px rgba(0, 0, 0, .4));
+  animation: cruza 80s linear infinite, balanca 5s ease-in-out infinite alternate; }
+.v1 { animation-delay: -18s, 0s; }
+.v2 { height: 7vh; bottom: 57%; opacity: .55; filter: brightness(.55) saturate(.7) blur(.6px); animation-duration: 120s, 6.5s; animation-delay: -78s, -2s; }
+.v3 { height: 9vh; bottom: 52%; opacity: .85; animation-duration: 100s, 5.6s; animation-delay: -52s, -1s; }
+@keyframes cruza { to { translate: 106vw 0; } }
+@keyframes balanca { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
+.mar-frente { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 8vh; pointer-events: none; opacity: calc(1 - var(--saindo, 0)); }
+/* mar curto embaixo do barco nas seções: as de trás ficam atrás do casco, a da frente passa por cima */
+.parada, .rota-barco { isolation: isolate; }
+.parada > .barco, .rota-barco > .barco { position: relative; z-index: 1; }
+.mar-curto { position: absolute; left: -30%; right: -30%; bottom: 0; height: 24%; pointer-events: none; }
+.mar-curto .onda { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent); }
+.mar-curto .onda-3 { z-index: 2; height: 80%; }
+
+.topo-texto { position: absolute; z-index: 5; left: var(--margem); bottom: 14vh; width: min(30vw, calc(50vw - var(--barco-h) * .39 - var(--margem))); min-width: 230px; }
+.topo-titulo { font: 800 clamp(28px, 3vw, 50px)/1.08 var(--fonte); letter-spacing: -.02em; }
+.variantes { display: grid; margin-top: 4px; }
+.variante { grid-area: 1 / 1; color: var(--coral); opacity: 0; transform: translateY(14px); transition: opacity .4s ease, transform .5s var(--suave); }
+.variante.ativo { opacity: 1; transform: none; transition-delay: .12s; }
+.topo-desc { margin-top: 16px; font-size: clamp(15px, 1.1vw, 17px); color: #D7D6DE; max-width: 34ch; }
+.topo-acoes { margin-top: 24px; }
+.js .topo-texto, .js .topo-lado { opacity: 0; transform: translateY(20px); transition: opacity .6s ease .8s, transform .7s var(--suave) .8s; }
+.pronto .topo-texto, .pronto .topo-lado { opacity: 1; transform: none; }
+
+.topo-lado { position: absolute; z-index: 5; right: var(--margem); bottom: 16vh; width: min(22vw, calc(50vw - var(--barco-h) * .39 - var(--margem))); min-width: 190px; }
+.lado-titulo { font: 700 12px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); }
+.trocador { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; }
+.trocador button { min-height: 44px; padding: 0 20px; border-radius: 999px; font: 600 15px/1 var(--fonte); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35); transition: background-color .25s, box-shadow .25s, color .25s, transform .3s var(--mola); }
+.trocador button:hover { transform: translateX(4px); box-shadow: inset 0 0 0 1.5px #fff; }
+.trocador button[aria-pressed="true"] { background: #fff; color: var(--preto); box-shadow: 0 0 30px color-mix(in srgb, var(--brilho) 60%, transparent); }
+
+/* ---------- CENA 2: por que (o barco pousa aqui) ---------- */
+
+.porque { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 5vw; padding: clamp(110px, 16vh, 180px) var(--margem) clamp(30px, 5vh, 60px); background: radial-gradient(60% 60% at 20% 50%, rgba(1, 23, 145, .35), transparent 70%), var(--preto); }
+/* a parada tem proporção fixa: a medida não muda quando a imagem termina de carregar */
+.parada { position: relative; justify-self: center; height: min(70vh, 48vw); aspect-ratio: var(--proporcao); }
+.parada .barco { filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .55)); }
+/* enquanto o barco viaja, a imagem da parada espera; quando ele chega, ela assume (passagem de bastão) */
+.viagem .parada:not(.chegou) .barco { visibility: hidden; }
+.boias { margin-top: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 640px; }
+.boias li { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 20px; background: var(--cartao); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); transition: box-shadow .6s ease; }
+.boias img { flex: none; width: 42px; transition: filter .8s ease, transform 1.4s var(--suave); }
+.boias strong { font: 600 16px/1.3 var(--fonte); }
+/* o leme "acende" e dá um quarto de volta quando aparece */
+.boias li.visto, html:not(.js) .boias li { box-shadow: inset 0 0 0 1px var(--fio); }
+.boias li.visto img, html:not(.js) .boias img { filter: drop-shadow(0 0 12px rgba(255, 112, 103, .7)); transform: rotate(90deg); }
+
+/* ---------- CENA 3: soluções (o pico, cena presa) ---------- */
+
+.solucoes { position: relative; background: linear-gradient(180deg, var(--preto), #04082A 60%, var(--preto)); }
+.js .solucoes[data-progresso] { height: calc(var(--telas, 2.4) * 100vh); }
+.palco { position: relative; display: flex; flex-direction: column; justify-content: center; gap: clamp(24px, 4vh, 48px); min-height: 100vh; min-height: 100svh; padding: clamp(90px, 13vh, 130px) var(--margem) clamp(40px, 6vh, 70px); }
+.js .solucoes[data-progresso] .palco { position: sticky; top: 0; overflow: hidden; }
+.solucoes-topo { max-width: 760px; }
+.solucoes-topo .lead { max-width: 60ch; }
+.grafico { position: relative; }
+.cartoes { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); align-items: start; }
+/* os cartões sobem como barras de um gráfico */
+.cartao { position: relative; padding: 24px 22px 26px; border-radius: 26px; background: var(--cartao); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: box-shadow .5s ease, background-color .5s ease; }
+.cartao:nth-child(1) { margin-top: 165px; }
+.cartao:nth-child(2) { margin-top: 110px; }
+.cartao:nth-child(3) { margin-top: 55px; }
+.cartao-num { font: 800 14px/1 var(--fonte); color: var(--texto-suave); transition: color .5s ease; }
+.cartao h3 { margin-top: 14px; font: 700 clamp(17px, 1.4vw, 22px)/1.2 var(--fonte); }
+.cartao p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--texto-suave); }
+.cartao.aceso, html:not(.js) .cartao { background: linear-gradient(160deg, var(--cartao-2), var(--fundo)); box-shadow: inset 0 0 0 1px var(--coral), 0 18px 50px rgba(255, 112, 103, .12); }
+.cartao.aceso .cartao-num, html:not(.js) .cartao-num { color: var(--coral); }
+/* o rastro (svg) e o barco pequeno que o desenha; só existem com JavaScript no computador */
+.rastro, .barquinho { display: none; }
+.solucoes[data-progresso] .rastro { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 1; pointer-events: none; }
+.rastro path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rastro-base { stroke: rgba(255, 255, 255, .1); stroke-width: 2; stroke-dasharray: 2 10; }
+.rastro-linha { stroke: url(#rastro-cor); stroke-width: 4; filter: drop-shadow(0 0 10px rgba(255, 112, 103, .6)); }
+.solucoes[data-progresso] .barquinho { display: block; position: absolute; z-index: 3; left: 0; top: 0; width: clamp(70px, 6.5vw, 110px); transform-origin: 50% 92%; filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .6)); pointer-events: none; will-change: transform; }
+
+/* ---------- CENA 4: monte sua rota ---------- */
+
+.rota { padding: clamp(50px, 8vh, 90px) var(--margem); background: radial-gradient(55% 60% at 25% 55%, rgba(96, 91, 229, .22), transparent 70%), var(--preto); }
+.rota-grade { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 5vw; }
+#servicos { scroll-margin-top: 100px; }
+.rota-barco { position: relative; justify-self: center; width: min(100%, 440px); aspect-ratio: var(--proporcao); }
+.rota-barco > .barco { filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .55)); }
+.rota-barco.tremeu > .barco { animation: treme .45s ease-out; }
+@keyframes treme { 30% { transform: translateY(8px) rotate(.6deg); } 60% { transform: translateY(-3px); } }
+/* o convés: onde a tripulação pousa (em % da imagem do barco; a imagem do tripulante tem a base nos pés) */
+.conves { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.rota-barco > .casco { position: absolute; inset: 0; z-index: 2; filter: none; clip-path: polygon(0 77.6%, 64% 80.7%, 100% 80.7%, 100% 100%, 0 100%); }
+.tripulante { position: absolute; height: 8.5%; width: auto; max-width: none; transform: translate(-50%, -100%) translateY(-260px) rotate(var(--r0)) scale(.6); transform-origin: 50% 100%; opacity: 0; transition: transform .75s cubic-bezier(.3, 1.35, .5, 1), opacity .25s ease; filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .55)); }
+.tripulante.pousou { transform: translate(-50%, -100%) scale(1); opacity: 1; }
+.tripulante.saiu { transform: translate(-50%, -100%) translateY(-120px) scale(.5); opacity: 0; transition: transform .4s ease-in, opacity .3s; }
+.servicos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; max-width: 620px; }
+.servicos button { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 8px; border-radius: 999px; background: var(--cartao); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); font: 600 15px/1.1 var(--fonte); transition: transform .3s var(--mola), box-shadow .2s, background-color .2s, color .2s; }
+.servicos button::before { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--img) center 6% / auto 210% no-repeat, rgba(255, 255, 255, .1); }
+.servicos button:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--coral); }
+.servicos button[aria-pressed="true"] { background: var(--coral); color: #1B1A20; box-shadow: none; }
+.servicos button[aria-pressed="true"]::before { background-color: rgba(0, 0, 0, .12); }
+.rota-resumo { margin-top: 26px; font-size: 16px; max-width: 620px; min-height: 3.2em; }
+.rota-resumo span { color: var(--texto-suave); }
+.rota-resumo b { font-weight: 700; color: #fff; }
+.rota-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+
+/* ---------- CENA 5: diário de bordo ---------- */
+
+.diario { padding: clamp(50px, 8vh, 90px) var(--margem); background: var(--preto); }
+.materias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin-top: clamp(36px, 6vh, 60px); }
+.materia { display: flex; flex-direction: column; padding: 28px 26px; border-radius: 28px; text-decoration: none; background: linear-gradient(160deg, var(--cartao-2), var(--fundo)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: box-shadow .3s, transform .35s var(--mola); }
+.materia:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px var(--coral); }
+.materia-tema { font: 700 12px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--texto-suave); }
+.materia-num { margin-top: 26px; font: 800 clamp(40px, 4vw, 62px)/1 var(--fonte); letter-spacing: -.02em; color: var(--coral); }
+.materia-rotulo { margin-top: 8px; font-size: 14px; color: var(--texto-suave); }
+.materia h3 { margin-top: 26px; font: 700 20px/1.25 var(--fonte); }
+.materia p { margin-top: 10px; font-size: 15px; color: var(--texto-suave); flex: 1; }
+.materia-ler { margin-top: 22px; font: 600 14px/1 var(--fonte); color: var(--coral); }
+.materia-ler::after { content: " →"; }
+
+/* ---------- CENA 6: fecho ---------- */
+
+.fecho { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 5vw; padding: clamp(50px, 8vh, 90px) var(--margem) clamp(70px, 10vh, 110px); background: radial-gradient(60% 70% at 80% 40%, rgba(31, 51, 255, .32), transparent 70%), var(--preto); }
+.fecho-foto { justify-self: center; width: min(100%, 480px); border-radius: 32px; overflow: hidden; background: #17161B; box-shadow: inset 0 0 0 1px var(--fio); }
+.fecho-foto img { width: 100%; height: auto; }
+.fecho-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+/* ---------- rodapé ---------- */
+
+.rodape { padding: clamp(50px, 8vh, 90px) var(--margem) clamp(30px, 5vh, 50px); background: var(--fundo); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); overflow: hidden; }
+.rodape-colunas { display: grid; grid-template-columns: 1.3fr 1fr 1.4fr; gap: 30px; }
+.rodape-logo { height: 30px; width: auto; margin-bottom: 14px; }
+.rodape h3 { font: 700 12px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--coral); margin-bottom: 14px; }
+.rodape a { display: block; text-decoration: none; color: #D7D6DE; font-size: 15px; padding: 4px 0; overflow-wrap: anywhere; }
+.rodape a:hover { color: #fff; text-decoration: underline; }
+.rodape p { font-size: 15px; color: var(--texto-suave); }
+
+.recado { position: fixed; left: 50%; bottom: 26px; z-index: 80; transform: translate(-50%, 30px); opacity: 0; padding: 14px 22px; border-radius: 999px; background: #fff; color: var(--preto); font: 600 15px/1.2 var(--fonte); box-shadow: 0 14px 30px rgba(0, 0, 0, .5); transition: opacity .3s ease, transform .4s var(--mola); pointer-events: none; max-width: calc(100vw - 40px); text-align: center; }
+.recado.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- telas médias ---------- */
+
+@media (max-width: 1100px) {
+  .menu-links { display: none; }
+  .menu .botao { margin-left: auto; }
+  .boias { grid-template-columns: 1fr; }
+}
+
+/* ---------- celular: composição própria (o barco não viaja; cada seção tem o seu) ---------- */
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .menu { top: 10px; left: 12px; right: 12px; gap: 12px; padding: 6px 6px 6px 18px; }
+  .marca img { height: 22px; }
+  .menu .botao { min-height: 40px; padding: 0 16px; font-size: 14px; }
+
+  .topo { --barco-h: min(44svh, 98vw); min-height: 640px; }
+  .palavra { top: 12svh; width: 92vw; }
+  .vaga { bottom: auto; top: 13svh; }
+  /* no celular o barco fica no meio da tela: o mar acompanha ele, não o pé da página */
+  .topo .mar { bottom: auto; top: calc(13svh + var(--barco-h) - 9svh); height: 14svh; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .mar-frente { bottom: auto; top: calc(13svh + var(--barco-h) - 3.2svh); height: 4.5svh; }
+  .veleiro { height: 6svh; bottom: 42%; }
+  .v2 { height: 4svh; bottom: 50%; }
+  .v3 { height: 5svh; bottom: 46%; }
+  .f1 { left: -6%; bottom: auto; top: 50%; width: 22vw; }
+  .f2 { right: 4%; top: 18%; }
+  .f3 { display: none; }
+  .topo-texto { left: 20px; right: 20px; width: auto; min-width: 0; bottom: auto; top: calc(13svh + var(--barco-h) + 10px); }
+  .topo-titulo { font-size: 28px; }
+  .topo-desc { margin-top: 10px; font-size: 15px; max-width: none; }
+  .topo-acoes { margin-top: 16px; }
+  .topo-acoes .botao { width: 100%; }
+  .topo-lado { left: 20px; right: 20px; width: auto; min-width: 0; bottom: 3svh; }
+  .lado-titulo { display: none; }
+  .trocador { flex-direction: row; gap: 6px; margin-top: 0; }
+  .trocador button { flex: 1; min-height: 40px; padding: 0 8px; font-size: 12.5px; }
+
+  .porque, .rota-grade, .fecho { grid-template-columns: 1fr; gap: 26px; }
+  .parada { height: min(46svh, 90vw); }
+  .boias { grid-template-columns: 1fr; }
+
+  .cartoes { grid-template-columns: 1fr; }
+  .cartao:nth-child(n) { margin-top: 0; }
+
+  .rota-barco { width: min(78vw, 340px); }
+  .servicos button { font-size: 14px; }
+  .rota-acoes .botao { flex: 1 1 100%; }
+
+  .materias { grid-template-columns: 1fr; }
+  .fecho-foto { width: min(100%, 360px); }
+  .fecho-acoes .botao { flex: 1 1 100%; }
+  .rodape-colunas { grid-template-columns: 1fr; }
+}
+
+/* ---------- movimento reduzido: tudo visível, nada se mexe ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :root { transition: none; }
+  .flut img, .viajante .barco, .onda { animation: none; }
+  .veleiro { display: none; }
+  .js .palavra, .js .vaga, .js .flut, .js .topo-texto, .js .topo-lado, .js [data-revela], .js [data-letras] .l { opacity: 1; transform: none; filter: none; transition: none; }
+  .js .palavra { transform: translateX(-50%); }
+  .boias img { transition: none; }
+  .variante { transition: opacity .2s; }
+}

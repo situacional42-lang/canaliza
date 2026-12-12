@@ -1,0 +1,74 @@
+/* Canaliza · páginas do Diário de bordo (diario/*.html). Usa o estilo.css do site e acrescenta só a leitura. */
+
+/* barra de leitura no alto (onde o navegador anima pela rolagem; nos outros ela não aparece) */
+.progresso { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progresso { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 3px; background: var(--coral); transform-origin: 0 50%; transform: scaleX(0); animation: ler linear both; animation-timeline: scroll(root); }
+  @keyframes ler { to { transform: scaleX(1); } }
+}
+
+/* abertura da matéria */
+.artigo-topo { position: relative; padding: clamp(130px, 18vh, 170px) var(--margem) clamp(50px, 8vh, 80px); text-align: center; overflow: hidden;
+  background: radial-gradient(55% 70% at 50% 0%, rgba(31, 51, 255, .55), transparent 70%), radial-gradient(30% 40% at 85% 20%, rgba(255, 112, 103, .22), transparent 70%), linear-gradient(180deg, var(--azul-noite), var(--preto) 92%); }
+.voltar { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 26px; font: 600 14px/1 var(--fonte); color: var(--texto-suave); text-decoration: none; }
+.voltar::before { content: "←"; transition: transform .25s var(--mola); }
+.voltar:hover { color: #fff; }
+.voltar:hover::before { transform: translateX(-4px); }
+.etiquetas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+.etiqueta { padding: 9px 14px; border-radius: 999px; font: 700 11px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; box-shadow: inset 0 0 0 1px var(--fio); background: rgba(12, 11, 14, .4); }
+.artigo-topo .titulo { max-width: 17ch; margin: 0 auto; }
+.artigo-topo .lead { margin: 22px auto 0; max-width: 42ch; }
+.edicao { margin-top: 22px; font: 600 13px/1.4 var(--fonte); color: var(--texto-suave); }
+
+/* os 3 números da edição */
+.numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); max-width: 1040px; margin: 0 auto; padding: 0 var(--margem); box-sizing: content-box; }
+.numero { padding: 28px 24px; border-radius: 24px; text-align: center; background: linear-gradient(160deg, var(--cartao-2), var(--fundo)); box-shadow: inset 0 0 0 1px var(--fio); }
+.numero strong { display: block; font: 800 clamp(34px, 3.6vw, 52px)/1 var(--fonte); letter-spacing: -.02em; color: var(--coral); }
+.numero span { display: block; margin-top: 10px; font-size: 14px; color: var(--texto-suave); }
+
+/* o texto: coluna estreita, boa de ler */
+.artigo { max-width: 760px; margin: 0 auto; padding: clamp(60px, 9vh, 96px) var(--margem) 0; box-sizing: content-box; }
+.artigo h2 { font: 800 clamp(26px, 2.8vw, 38px)/1.15 var(--fonte); letter-spacing: -.01em; text-wrap: balance; }
+.artigo > p:not(.sobretitulo) { margin-top: 22px; font-size: clamp(17px, 1.2vw, 19px); line-height: 1.8; color: #D7D6DE; }
+.artigo > h2 + p { margin-top: 26px; }
+
+.citacao { margin: 44px 0 0; padding: clamp(26px, 3vw, 36px); border-radius: 24px; background: var(--cartao); box-shadow: inset 4px 0 0 var(--coral), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.citacao p { font: italic 600 clamp(19px, 1.8vw, 24px)/1.5 var(--fonte); }
+.citacao footer { margin-top: 18px; font: 700 13px/1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--coral); }
+
+/* os 4 pontos */
+.pontos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); max-width: 1040px; margin: clamp(56px, 8vh, 86px) auto 0; padding: 0 var(--margem); box-sizing: content-box; }
+.ponto { padding: 26px 22px 28px; border-radius: 24px; background: linear-gradient(160deg, var(--cartao-2), var(--fundo)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: box-shadow .3s, transform .3s var(--suave); }
+.ponto:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--coral); }
+.ponto-num { font: 800 15px/1 var(--fonte); color: var(--coral); }
+.ponto h3 { margin-top: 22px; font: 700 20px/1.2 var(--fonte); }
+.ponto p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--texto-suave); }
+
+/* tendência: o cartão com o brilho azul */
+.tendencia { max-width: 1040px; margin: clamp(56px, 8vh, 86px) auto 0; padding: 0 var(--margem); box-sizing: content-box; }
+.tendencia-cartao { position: relative; overflow: hidden; padding: clamp(30px, 4vw, 54px); border-radius: 32px;
+  background: radial-gradient(70% 120% at 100% 0%, rgba(31, 51, 255, .55), transparent 65%), linear-gradient(160deg, var(--azul-noite), var(--fundo)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.tendencia-cartao h2 { font: 800 clamp(26px, 2.8vw, 40px)/1.12 var(--fonte); letter-spacing: -.01em; max-width: 22ch; text-wrap: balance; }
+.tendencia-cartao p { margin-top: 18px; max-width: 62ch; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.75; color: #D7D6DE; }
+
+/* chamada */
+.chamada { padding: clamp(70px, 11vh, 120px) var(--margem); text-align: center; }
+.chamada .titulo { font-size: clamp(30px, 3.6vw, 54px); max-width: 20ch; margin: 0 auto; }
+.chamada .botao { margin-top: 30px; }
+
+/* continue lendo: as outras edições, com os cartões da página inicial */
+.mais { padding: 0 var(--margem) clamp(70px, 10vh, 110px); }
+.mais .materias { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; margin: 0 auto; }
+.mais .sobretitulo { max-width: 1040px; margin: 0 auto 22px; }
+
+@media (max-width: 960px) {
+  .pontos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .numeros, .pontos, .mais .materias { grid-template-columns: 1fr; }
+  .numero { display: flex; align-items: baseline; gap: 14px; text-align: left; padding: 20px 22px; }
+  .numero span { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ponto, .voltar::before { transition: none; }
+}

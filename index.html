@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<!--
+  Canaliza · site novo (12/12/2026), feito a partir do modelo da skill site-de-produto.
+  Ideia: a Canaliza conduz o seu negócio como um barco numa rota que dá resultado.
+  Pico: nas Soluções, o barco cruza os 4 cartões e o rastro dele sobe como um gráfico de crescimento.
+  Movimento-assinatura: "Monte sua rota": cada serviço escolhido embarca como carga e vai pro WhatsApp.
+  Teste sem ler: veja BRIEF.md.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canaliza · Agência de Marketing, Branding e Automação Digital</title>
+  <meta name="description" content="A Canaliza transforma marketing em resultado real: estratégia, branding, tráfego pago e automação digital, com atendimento próximo e consultivo.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="img/simbolo.png">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="preload" as="image" href="img/barco.webp">
+</head>
+<body>
+
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#topo"><img src="img/logo-branca.png" alt="Canaliza" width="2387" height="401"></a>
+  <div class="menu-links">
+    <a href="#porque">Por que a Canaliza</a>
+    <a href="#solucoes">Soluções</a>
+    <a href="#rota">Monte sua rota</a>
+    <a href="#diario">Diário de bordo</a>
+  </div>
+  <a class="botao botao-fio" href="https://wa.me/5527992222532?text=Ol%C3%A1%2C%20quero%20acelerar%20meu%20neg%C3%B3cio%20com%20a%20Canaliza%21" target="_blank" rel="noopener">Fale conosco</a>
+</nav>
+
+<main>
+
+<!-- ============ CENA 1 · TOPO: CANALIZA gigante, o barco na frente, as 3 frentes mudam a cor do brilho ============ -->
+<header class="topo" id="topo" data-variante="1">
+  <div class="topo-fundo" aria-hidden="true">
+    <div class="topo-brilho"></div>
+    <div class="palavra"><div class="palavra-letras"></div></div>
+    <!-- lemes em profundidade: o de perto anda mais e fica desfocado, o de longe quase não se mexe -->
+    <div class="flut f1" style="--d:34"><img src="img/leme.webp" alt=""></div>
+    <div class="flut f2" style="--d:12"><img src="img/leme.webp" alt=""></div>
+    <div class="flut f3" style="--d:6"><img src="img/leme.webp" alt=""></div>
+    <!-- veleiros distantes entre a onda de trás e a do meio, cruzando devagar da esquerda para a direita -->
+    <div class="mar"><i class="onda onda-1"></i><img class="veleiro v1" src="img/barco.webp" alt=""><img class="veleiro v2" src="img/barco.webp" alt=""><img class="veleiro v3" src="img/barco.webp" alt=""><i class="onda onda-2"></i></div>
+  </div>
+
+  <!-- a vaga fica FORA do .topo-fundo (que corta): o barco viaja sem ser cortado -->
+  <div class="vaga" id="vaga">
+    <div class="viajante" id="viajante">
+      <img class="barco" data-inteiro src="img/barco.webp" alt="Veleiro escuro com o símbolo da Canaliza na vela" width="1095" height="1400">
+    </div>
+  </div>
+  <!-- a onda da frente passa por cima do casco: o barco fica dentro d'água (some quando a rolagem começa) -->
+  <div class="mar-frente" aria-hidden="true"><i class="onda onda-3"></i></div>
+
+  <div class="topo-texto">
+    <h1 class="topo-titulo">Sua agência de
+      <span class="variantes">
+        <span class="variante ativo" data-v="1">Marketing</span>
+        <span class="variante" data-v="2">Branding ID</span>
+        <span class="variante" data-v="3">Automação Digital</span>
+      </span>
+    </h1>
+    <p class="topo-desc">A Canaliza nasce com um propósito claro: transformar marketing em resultado real.</p>
+    <div class="topo-acoes">
+      <a class="botao botao-coral" href="https://wa.me/5527992222532?text=Ol%C3%A1%2C%20quero%20acelerar%20meu%20neg%C3%B3cio%20com%20a%20Canaliza%21" target="_blank" rel="noopener">Navegue com a gente</a>
+    </div>
+  </div>
+
+  <div class="topo-lado">
+    <p class="lado-titulo">Escolha a frente</p>
+    <div class="trocador" role="group" aria-label="Trocar a frente em destaque">
+      <button type="button" data-v="1" data-brilho="#1F33FF" aria-pressed="true">Marketing</button>
+      <button type="button" data-v="2" data-brilho="#FF7067" aria-pressed="false">Branding ID</button>
+      <button type="button" data-v="3" data-brilho="#605BE5" aria-pressed="false">Automação Digital</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CENA 2 · POR QUE: o barco desce inclinado e pousa; os 4 lemes acendem ============ -->
+<section class="porque" id="porque">
+  <div class="parada" id="parada-1" data-parada>
+    <img class="barco" data-inteiro src="img/barco.webp" alt="" loading="lazy" width="1095" height="1400">
+    <div class="mar mar-curto" aria-hidden="true"><i class="onda onda-1"></i><i class="onda onda-2"></i><i class="onda onda-3"></i></div>
+  </div>
+  <div class="porque-texto">
+    <p class="sobretitulo">Por que a Canaliza?</p>
+    <h2 class="titulo" data-letras>Crescer não deveria ser <em>tentativa e erro.</em></h2>
+    <p class="lead" data-revela="subir">E sim um processo claro, mensurável e consistente.</p>
+    <ul class="boias">
+      <li data-revela="subir"><img src="img/leme.webp" alt="" loading="lazy"><strong>Foco em resultado, não vaidade</strong></li>
+      <li data-revela="subir" data-atraso="120"><img src="img/leme.webp" alt="" loading="lazy"><strong>Integração entre marketing e vendas</strong></li>
+      <li data-revela="subir" data-atraso="240"><img src="img/leme.webp" alt="" loading="lazy"><strong>Processos estruturados e escaláveis</strong></li>
+      <li data-revela="subir" data-atraso="360"><img src="img/leme.webp" alt="" loading="lazy"><strong>Atendimento próximo e consultivo</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CENA 3 · SOLUÇÕES (o pico): o rastro do barco sobe como um gráfico pelos 4 cartões ============ -->
+<section class="solucoes" id="solucoes" data-presa data-telas="2.4">
+  <div class="palco">
+    <div class="solucoes-topo">
+      <p class="sobretitulo">Soluções que impulsionam crescimento</p>
+      <h2 class="titulo" data-letras>A rota é traçada <em>com base em dados.</em></h2>
+      <p class="lead">Navegar pelo digital é como conduzir um navio em alto-mar: exige estratégia, visão e coragem para ajustar o leme diante das mudanças de vento.</p>
+    </div>
+    <div class="grafico">
+      <svg class="rastro" id="rastro" aria-hidden="true">
+        <defs><linearGradient id="rastro-cor" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#1F33FF"/><stop offset=".55" stop-color="#605BE5"/><stop offset="1" stop-color="#FF7067"/></linearGradient></defs>
+        <path class="rastro-base"/><path class="rastro-linha"/>
+      </svg>
+      <img class="barquinho" id="barquinho" src="img/barco.webp" alt="" aria-hidden="true">
+      <div class="cartoes">
+        <article class="cartao">
+          <span class="cartao-num">01</span>
+          <h3>Estratégia e Posicionamento</h3>
+          <p>Construção de marca com clareza, diferenciação e consistência.</p>
+        </article>
+        <article class="cartao">
+          <span class="cartao-num">02</span>
+          <h3>Branding e Design</h3>
+          <p>Identidade visual e comunicação alinhadas ao posicionamento da marca.</p>
+        </article>
+        <article class="cartao">
+          <span class="cartao-num">03</span>
+          <h3>Performance e Tráfego Pago</h3>
+          <p>Planejamento e gestão de campanhas focadas em geração de leads e vendas.</p>
+        </article>
+        <article class="cartao">
+          <span class="cartao-num">04</span>
+          <h3>Automação e Conversão</h3>
+          <p>Funis automatizados que qualificam, nutrem e convertem leads.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENA 4 · MONTE SUA ROTA: cada serviço é um tripulante que embarca no convés ============ -->
+<section class="rota" id="rota">
+  <!-- #servicos: é para onde a Flora IA leva quem toca em "Gostaria de conhecer" -->
+  <div class="rota-grade" id="servicos">
+    <div class="rota-barco">
+      <img class="barco" data-inteiro src="img/barco.webp" alt="Veleiro da Canaliza recebendo a tripulação escolhida" loading="lazy" width="1095" height="1400">
+      <div class="conves" id="conves" aria-hidden="true"></div>
+      <!-- a frente do casco de novo, por cima da tripulação: esconde os pés e eles ficam dentro do barco -->
+      <img class="barco casco" src="img/barco.webp" alt="" aria-hidden="true" loading="lazy" width="1095" height="1400">
+      <div class="mar mar-curto" aria-hidden="true"><i class="onda onda-1"></i><i class="onda onda-2"></i><i class="onda onda-3"></i></div>
+    </div>
+    <div class="rota-lado">
+      <p class="sobretitulo">Serviços</p>
+      <h2 class="titulo" data-letras>Monte sua <em>rota.</em></h2>
+      <p class="lead">Cada negócio é uma embarcação única. Escolha o que embarca no seu.</p>
+      <div class="servicos" role="group" aria-label="Escolha os serviços">
+        <button type="button" aria-pressed="false" style="--img:url(img/tripulante-1.webp)">Social media</button>
+        <button type="button" aria-pressed="false" style="--img:url(img/tripulante-2.webp)">Tráfego pago</button>
+        <button type="button" aria-pressed="false" style="--img:url(img/tripulante-3.webp)">Produção de conteúdo</button>
+        <button type="button" aria-pressed="false" style="--img:url(img/tripulante-4.webp)">Identidade visual</button>
+        <button type="button" aria-pressed="false" style="--img:url(img/tripulante-5.webp)">Branding</button>
+        <button type="button" aria-pressed="false" style="--img:url(img/tripulante-6.webp)">Criação e gestão de website</button>
+        <button type="button" aria-pressed="false" style="--img:url(img/tripulante-7.webp)">Automação digital</button>
+      </div>
+      <p class="rota-resumo" aria-live="polite"><span>Sua rota:</span> <b id="rota-texto">escolha pelo menos um serviço</b></p>
+      <div class="rota-acoes">
+        <a class="botao botao-coral" id="rota-enviar" href="https://wa.me/5527992222532?text=Ol%C3%A1%2C%20quero%20acelerar%20meu%20neg%C3%B3cio%20com%20a%20Canaliza%21" target="_blank" rel="noopener">Enviar minha rota no WhatsApp</a>
+        <button type="button" class="botao botao-fio" id="rota-limpar">Começar de novo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENA 5 · DIÁRIO DE BORDO: as 3 matérias, com o número que cada uma traz ============ -->
+<section class="diario" id="diario">
+  <p class="sobretitulo">Diário de bordo</p>
+  <h2 class="titulo" data-letras>Notícias e <em>novidades.</em></h2>
+  <div class="materias">
+    <a class="materia" data-revela="subir" href="diario/automacao.html">
+      <span class="materia-tema">Automação</span>
+      <span class="materia-num">+451%</span>
+      <span class="materia-rotulo">leads qualificados</span>
+      <h3>A importância da automação digital</h3>
+      <p>Como a tecnologia libera o potencial humano para criar conexões reais e escalar.</p>
+      <span class="materia-ler">Ler no diário</span>
+    </a>
+    <a class="materia" data-revela="subir" data-atraso="120" href="diario/trafego-pago.html">
+      <span class="materia-tema">Tráfego pago</span>
+      <span class="materia-num">R$ 37,9 bi</span>
+      <span class="materia-rotulo">investidos em publicidade digital</span>
+      <h3>Tráfego pago exige estratégia mais completa</h3>
+      <p>Anunciar continua importante, mas já não basta depender só da mídia paga.</p>
+      <span class="materia-ler">Ler no diário</span>
+    </a>
+    <a class="materia" data-revela="subir" data-atraso="240" href="diario/inteligencia-artificial.html">
+      <span class="materia-tema">Inteligência artificial</span>
+      <span class="materia-num">2026</span>
+      <span class="materia-rotulo">ano de expansão dos investimentos</span>
+      <h3>IA ganha espaço na estratégia das empresas</h3>
+      <p>Os investimentos em inteligência artificial estão virando prioridade.</p>
+      <span class="materia-ler">Ler no diário</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ CENA 6 · FECHO: a equipe e UMA chamada ============ -->
+<section class="fecho" id="fecho">
+  <div class="fecho-foto" data-revela="subir">
+    <img src="img/equipe.webp" alt="A equipe da Canaliza" loading="lazy" width="800" height="891">
+  </div>
+  <div class="fecho-texto">
+    <p class="sobretitulo">Atendimento próximo e consultivo</p>
+    <h2 class="titulo" data-letras>Vamos traçar a <em>sua rota?</em></h2>
+    <p class="lead">Conte pra gente onde o seu negócio está e aonde ele quer chegar. A conversa começa no WhatsApp.</p>
+    <div class="fecho-acoes">
+      <a class="botao botao-coral" href="https://wa.me/5527992222532?text=Ol%C3%A1%2C%20quero%20acelerar%20meu%20neg%C3%B3cio%20com%20a%20Canaliza%21" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="botao botao-fio" href="https://instagram.com/agenciacanaliza" target="_blank" rel="noopener">@agenciacanaliza</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-colunas">
+    <div>
+      <img class="rodape-logo" src="img/logo-branca.png" alt="Canaliza" loading="lazy">
+      <p>Transformar marketing em resultado real.</p>
+    </div>
+    <div>
+      <h3>Navegue</h3>
+      <a href="#porque">Por que a Canaliza</a><a href="#solucoes">Soluções</a><a href="#rota">Monte sua rota</a><a href="#diario">Diário de bordo</a>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <a href="https://wa.me/5527992222532" target="_blank" rel="noopener">(27) 99222-2532</a>
+      <a href="https://instagram.com/agenciacanaliza" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:canalizaagenciademarketing@gmail.com">canalizaagenciademarketing@gmail.com</a>
+      <a href="https://agenciacanaliza.com.br/termos-e-politica-de-privacidade/" target="_blank" rel="noopener">Termos e política de privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<div class="recado" id="recado" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+<!-- Flora IA, a assistente do site atual (mesmo servidor e opções). O servidor só responde para agenciacanaliza.com.br -->
+<script src="https://floraia.onrender.com/widget.js?v=3.3"
+  data-agent-url="https://floraia.onrender.com/"
+  data-trigger="#flora-open-agent"
+  data-floating-button="true"
+  data-position="right"
+  data-width="360"
+  data-logo-url="img/flora.png"
+  data-typing-min="700"
+  data-typing-max="2200"
+  data-typing-per-char="8"></script>
+<script src="flora.js"></script>
+</body>
+</html>

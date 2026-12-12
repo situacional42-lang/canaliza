@@ -1,0 +1,13 @@
+.env
+node_modules/
+verificacao/
+_conferir/
+assets/
+# repositório público (GitHub Pages): só os arquivos do site; anotações internas ficam só neste computador
+BRIEF.md
+PROMPTS-GEMINI.md
+LEIA-ME.md
+referencias/
+package.json
+package-lock.json
+diario/gerar_diario.py
